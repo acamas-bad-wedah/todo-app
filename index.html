@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 My To-Do List</h1>
+            <p class="subtitle">Organize your tasks efficiently</p>
+        </header>
+
+        <div class="input-section">
+            <form id="todo-form">
+                <div class="form-group">
+                    <input 
+                        type="text" 
+                        id="todo-input" 
+                        placeholder="What needs to be done?" 
+                        required 
+                    />
+                    <input 
+                        type="date" 
+                        id="todo-date" 
+                    />
+                    <select id="todo-priority">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button type="submit" class="btn-add">Add Task</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="controls">
+            <input 
+                type="text" 
+                id="search-input" 
+                placeholder="Search tasks..." 
+                class="search-box"
+            />
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+                <button class="filter-btn" data-filter="high">High Priority</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            <span id="total-tasks">Total: 0</span>
+            <span id="completed-tasks">Completed: 0</span>
+            <span id="remaining-tasks">Remaining: 0</span>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+
+        <div class="empty-state" id="empty-state">
+            <p>📋 No tasks yet. Add one to get started!</p>
+        </div>
+
+        <div class="actions">
+            <button id="clear-completed" class="btn-secondary">Clear Completed</button>
+            <button id="clear-all" class="btn-danger">Clear All</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
